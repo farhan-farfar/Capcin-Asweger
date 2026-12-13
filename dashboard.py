@@ -7,8 +7,8 @@ st.title("Dasbor Penjualan & Prediksi Stok - Capcin Asweger")
 
 @st.cache_data
 def muat():
-    h = pd.read_csv("data/harian_dengan_sintetis.csv", parse_dates=["tanggal"])
-    d = pd.read_csv("data/detail_dengan_sintetis.csv", parse_dates=["tanggal"])
+    h = pd.read_csv("data/harian_lengkap_sintetis.csv", parse_dates=["tanggal"])
+    d = pd.read_csv("data/detail_lengkap_sintetis.csv", parse_dates=["tanggal"])
     return h, d
 
 @st.cache_resource
@@ -74,6 +74,6 @@ with tab3:
             if gab is None:
                 st.error(pesan)
             else:
-                gab.to_csv("data/harian_dengan_sintetis.csv", index=False)
+                gab.to_csv("data/harian_lengkap_sintetis.csv", index=False)
                 st.cache_data.clear()
                 st.success(pesan)
