@@ -37,13 +37,8 @@ with tab1:
     k[2].metric("Rata-rata gelas/hari", f"{hf.total_gelas.mean():.1f}")
     k[3].metric("Rata-rata laba/hari", f"Rp{hf.laba_bersih.mean():,.0f}" if hf.laba_bersih.notna().any() else "-")
 
-        # isi tanggal yang tidak ada catatan dengan kosong (NaN) supaya garis TERPUTUS, bukan menyambung
-    tren = hf.set_index("tanggal")["total_gelas"].resample("D").mean().reset_index()
-    fig = px.line(tren, x="tanggal", y="total_gelas", markers=True,
-                  title="Tren gelas terjual per hari (garis putus = tidak ada catatan)")
-    fig.update_traces(connectgaps=False)
-    st.plotly_chart(fig, use_container_width=True)
-    
+    st.plotly_chart(px.line(hf, x="tanggal", y="total_gelas", markers=True,
+                            title="Tren gelas terjual per hari"), use_container_width=True)
     a, b = st.columns(2)
     per_kond = hf.assign(kondisi=hf.musim + " - " + hf.status_kuliah).groupby("kondisi", as_index=False).total_gelas.mean()
     a.plotly_chart(px.bar(per_kond, x="kondisi", y="total_gelas", title="Rata-rata gelas/hari per kondisi"), use_container_width=True)
